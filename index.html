@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Raf & Dar | Prenup Gallery</title>
+
+<meta name="description" content="A beautiful collection of Raf and Dar's prenup photographs.">
+
+<style>
+:root {
+  --gold: #ad9060;
+  --gold-light: #c9b48e;
+  --cream: #f8f5ef;
+  --dark: #38332c;
+  --muted: #857d71;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 35px 16px;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: Georgia, serif;
+}
+
+.gallery {
+  width: 100%;
+  max-width: 950px;
+  margin: auto;
+  text-align: center;
+}
+
+/* HEADER */
+
+.eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: normal;
+  font-style: italic;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+/* CAROUSEL */
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  background: #e8e1d6;
+  border: 7px solid white;
+  box-shadow: 0 8px 28px rgba(0,0,0,.09);
+  touch-action: pan-y;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.slide.active {
+  display: block;
+  animation: fade .6s ease;
+}
+
+@keyframes fade {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+
+/* NAVIGATION ARROWS */
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,.88);
+  color: var(--gold);
+  font-size: 27px;
+  cursor: pointer;
+  z-index: 2;
+  transition: background .2s, transform .2s;
+}
+
+.arrow:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* CONTROLS */
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.counter {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  min-width: 75px;
+}
+
+.play {
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  padding: 8px 17px;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: all .2s;
+}
+
+.play:hover {
+  background: var(--gold);
+  color: white;
+}
+
+/* NAVIGATION DOTS */
+
+.dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: #d5c9b6;
+  padding: 0;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.dot.active {
+  background: var(--gold);
+  transform: scale(1.35);
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 28px;
+  color: var(--gold);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* FULL SCREEN PHOTO VIEWER */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20,18,16,.96);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox.show {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 88vh;
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 28px 10px;
+  }
+
+  .carousel {
+    border-width: 4px;
+  }
+
+  .slide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .arrow {
+    width: 35px;
+    height: 35px;
+    font-size: 22px;
+  }
+
+  .prev { left: 8px; }
+  .next { right: 8px; }
+
+  .controls {
+    gap: 12px;
+  }
+
+  .play {
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+
+  .counter {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="gallery">
+
+  <div class="eyebrow">RAF & DAR · 2027</div>
+
+  <h1>Our Journey Together</h1>
+
+  <p class="subtitle">
+    A lifetime of memories, one beautiful story.
+  </p>
+
+  <div class="carousel" id="carousel">
+
+    <button class="arrow prev"
+      aria-label="Previous photo"
+      onclick="changeSlide(-1)">
+      &#8249;
+    </button>
+
+    <div id="slides"></div>
+
+    <button class="arrow next"
+      aria-label="Next photo"
+      onclick="changeSlide(1)">
+      &#8250;
+    </button>
+
+  </div>
+
+  <div class="controls">
+
+    <button class="play"
+      id="playButton"
+      onclick="toggleAutoplay()">
+      PAUSE SLIDESHOW
+    </button>
+
+    <span class="counter" id="counter">
+      01 / 10
+    </span>
+
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="footer">
+    Forever begins with us.
+  </div>
+
+</main>
+
+<!-- FULL SCREEN VIEWER -->
+
+<div class="lightbox"
+  id="lightbox"
+  onclick="closeLightbox()">
+
+  <button class="close"
+    aria-label="Close full screen"
+    onclick="closeLightbox()">
+    &times;
+  </button>
+
+  <img id="largeImage"
+    alt="Raf and Dar prenup photograph">
+
+</div>
+
+<script>
+
+/* =====================================
+   PHOTO FILES
+   Supports both JPG and PNG formats
+===================================== */
+
+const photos = [
+
+  "images/prenup-01.jpg",
+  "images/prenup-02.jpg",
+  "images/prenup-03.jpg",
+  "images/prenup-04.jpg",
+  "images/prenup-05.jpg",
+  "images/prenup-06.jpg",
+  "images/prenup-07.jpg",
+  "images/prenup-08.jpg",
+  "images/prenup-09.jpg",
+  "images/prenup-10.jpg"
+
+];
+
+/*
+IMPORTANT:
+Change .jpg to .png for any photo
+that is actually a PNG file.
+*/
+
+/* =====================================
+   CAROUSEL VARIABLES
+===================================== */
+
+let current = 0;
+let playing = true;
+let timer = null;
+
+const slides = document.getElementById("slides");
+const dots = document.getElementById("dots");
+const counter = document.getElementById("counter");
+const playButton = document.getElementById("playButton");
+const carousel = document.getElementById("carousel");
+const lightbox = document.getElementById("lightbox");
+const largeImage = document.getElementById("largeImage");
+
+/* =====================================
+   CREATE PHOTO SLIDES AND DOTS
+===================================== */
+
+photos.forEach((photo, index) => {
+
+  const img = document.createElement("img");
+
+  img.src = photo;
+  img.alt = `Raf and Dar prenup photo ${index + 1}`;
+  img.className = "slide";
+
+  img.loading = index === 0 ? "eager" : "lazy";
+
+  img.onclick = () => openLightbox(photo);
+
+  img.onerror = () => {
+    console.error("Unable to load photo:", photo);
+  };
+
+  slides.appendChild(img);
+
+  const dot = document.createElement("button");
+
+  dot.className = "dot";
+
+  dot.setAttribute(
+    "aria-label",
+    `Show photo ${index + 1}`
+  );
+
+  dot.onclick = () => {
+    showSlide(index);
+    resetTimer();
+  };
+
+  dots.appendChild(dot);
+
+});
+
+/* =====================================
+   SELECT ELEMENTS
+===================================== */
+
+const images = document.querySelectorAll(".slide");
+const indicators = document.querySelectorAll(".dot");
+
+/* =====================================
+   DISPLAY SELECTED PHOTO
+===================================== */
+
+function showSlide(index) {
+
+  current = (index + photos.length) % photos.length;
+
+  images.forEach((img, i) => {
+
+    img.classList.toggle(
+      "active",
+      i === current
+    );
+
+  });
+
+  indicators.forEach((dot, i) => {
+
+    dot.classList.toggle(
+      "active",
+      i === current
+    );
+
+  });
+
+  counter.textContent =
+    `${String(current + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
+
+}
+
+/* =====================================
+   PREVIOUS / NEXT
+===================================== */
+
+function changeSlide(direction) {
+
+  showSlide(current + direction);
+
+  resetTimer();
+
+}
+
+/* =====================================
+   AUTOMATIC SLIDESHOW
+===================================== */
+
+function startTimer() {
+
+  clearInterval(timer);
+
+  if (playing && photos.length > 1 && !lightbox.classList.contains("show")) {
+
+    timer = setInterval(() => {
+
+      showSlide(current + 1);
+
+    }, 5000);
+
+  }
+
+}
+
+function resetTimer() {
+
+  startTimer();
+
+}
+
+/* =====================================
+   PLAY / PAUSE
+===================================== */
+
+function toggleAutoplay() {
+
+  playing = !playing;
+
+  playButton.textContent =
+    playing ? "PAUSE SLIDESHOW" : "PLAY SLIDESHOW";
+
+  startTimer();
+
+}
+
+/* =====================================
+   FULL SCREEN PHOTO VIEWER
+===================================== */
+
+function openLightbox(photo) {
+
+  largeImage.src = photo;
+
+  lightbox.classList.add("show");
+
+  clearInterval(timer);
+
+}
+
+function closeLightbox() {
+
+  lightbox.classList.remove("show");
+
+  startTimer();
+
+}
+
+/* =====================================
+   KEYBOARD NAVIGATION
+===================================== */
+
+document.addEventListener("keydown", event => {
+
+  if (lightbox.classList.contains("show")) {
+
+    if (event.key === "Escape") {
+      closeLightbox();
+    }
+
+    return;
+
+  }
+
+  if (event.key === "ArrowRight") {
+    changeSlide(1);
+  }
+
+  if (event.key === "ArrowLeft") {
+    changeSlide(-1);
+  }
+
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+
+});
+
+/* =====================================
+   MOBILE SWIPE NAVIGATION
+===================================== */
+
+let touchStart = 0;
+
+carousel.addEventListener("touchstart", event => {
+
+  touchStart = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+carousel.addEventListener("touchend", event => {
+
+  const touchEnd = event.changedTouches[0].screenX;
+
+  const difference = touchStart - touchEnd;
+
+  if (Math.abs(difference) > 50) {
+
+    changeSlide(difference > 0 ? 1 : -1);
+
+  }
+
+}, { passive: true });
+
+/* =====================================
+   PAUSE ON HOVER
+===================================== */
+
+carousel.addEventListener("mouseenter", () => {
+
+  clearInterval(timer);
+
+});
+
+carousel.addEventListener("mouseleave", () => {
+
+  startTimer();
+
+});
+
+/* =====================================
+   INITIALIZE CAROUSEL
+===================================== */
+
+if (photos.length > 0) {
+
+  showSlide(0);
+
+  startTimer();
+
+} else {
+
+  carousel.innerHTML = "No photographs available.";
+
+}
+
+</script>
+
+</body>
+</html>
